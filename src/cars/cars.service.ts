@@ -8,7 +8,7 @@ import { UpdateCarDto,CreateCarDto } from './dto';
 export class CarsService {
 
     private cars: Car[] = [
-        {
+   /*      {
             id: uuid(),
             brand: 'Mazda',
             model: 'CX-5',
@@ -23,7 +23,7 @@ export class CarsService {
             id: uuid(),
             brand: 'Honda',
             model: 'Civic'
-        }
+        } */
     ];
 
     findAll(){
@@ -80,6 +80,10 @@ export class CarsService {
 
         return 'Carro eliminado correctamente';
 
+    }
+
+    fillCarsWithSeedData(cars: Car[]){
+        this.cars = cars;
     }
 
 
