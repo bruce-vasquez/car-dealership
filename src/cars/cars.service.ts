@@ -1,8 +1,8 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { v4 as uuid } from 'uuid';
 
-import { CreateCarDto } from './dto/create-car.dto';
 import { Car } from './interfaces/car.interface';
+import { UpdateCarDto,CreateCarDto } from './dto';
 
 @Injectable()
 export class CarsService {
@@ -48,6 +48,38 @@ export class CarsService {
         this.cars.push(car)
 
         return car;
+    }
+
+    update( id: string, updateCarDto: UpdateCarDto){
+
+        let carDB = this.findOneById(id);
+
+        if (updateCarDto.id && updateCarDto.id !== id)
+            throw new NotFoundException(`Car with id '${updateCarDto.id}' not found in body`);
+
+        this.cars = this.cars.map(car => {
+            if (car.id === id) {
+                carDB = {
+                    ...car,
+                    ...updateCarDto,
+                    id //no cambiar el id si viene en el body, se mantiene el id original
+                };
+                return carDB;
+            }
+            return car;
+        });
+
+        return carDB;
+    }
+
+    delete(id: string){
+
+        this.findOneById(id);
+
+        this.cars = this.cars.filter(car => car.id !== id);
+
+        return 'Carro eliminado correctamente';
+
     }
 
 
